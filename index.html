@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXPLORA PERU | Experiencia Digital Turística</title>
+  <!-- Iconos FontAwesome y Tipografía Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Enlace al CSS externo -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN PRINCIPAL -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand-logo" onclick="switchSegment('turista')">
+        <i class="fa-solid fa-mountain-sun"></i>
+        <span>EXPLORA PERU</span>
+      </div>
+
+      <!-- Selector de Segmentos (IHC: Navegación clara y visible) -->
+      <nav class="segment-tabs" aria-label="Selector de perfil de usuario">
+        <button class="tab-btn active" data-segment="turista" onclick="switchSegment('turista')">
+          <i class="fa-solid fa-compass"></i> Turista
+        </button>
+        <button class="tab-btn" data-segment="empresa" onclick="switchSegment('empresa')">
+          <i class="fa-solid fa-briefcase"></i> Empresa
+        </button>
+        <button class="tab-btn" data-segment="entrevistador" onclick="switchSegment('entrevistador')">
+          <i class="fa-solid fa-clipboard-check"></i> Entrevistador
+        </button>
+      </nav>
+
+      <!-- Indicador de Seguridad / Confianza -->
+      <div class="trust-badge" title="Plataforma verificada por MINCETUR">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>Sitio Seguro</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-wrapper">
+
+    <!-- =========================================================
+         SEGMENTO 1: TURISTA
+    ========================================================== -->
+    <section id="view-turista" class="segment-view active">
+      
+      <!-- Hero Principal con Jerarquía Visual -->
+      <div class="hero-section">
+        <span class="hero-tag">Descubre la magia de los Andes, Costa y Amazonía</span>
+        <h1 class="main-title">EXPLORA PERU</h1>
+        <p class="hero-subtitle">Destinos inolvidables, actividades recreativas y paquetes verificados en un solo lugar.</p>
+
+        <!-- Barra de Búsqueda Principal -->
+        <div class="search-bar-container">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="search-turista" placeholder="Buscar destinos (ej. Cusco, Paracas, Tarapoto, trekking)..." onkeyup="filterTuristaContent()">
+          <button class="btn-accent" onclick="filterTuristaContent()">Buscar</button>
+        </div>
+      </div>
+
+      <!-- Filtros Rápidos ("Lugares más visitados" + Categorías) -->
+      <div class="filters-bar">
+        <span class="filter-label"><i class="fa-solid fa-filter"></i> Explorar por:</span>
+        <button class="filter-chip active" data-filter="mas-visitados" onclick="setTuristaFilter('mas-visitados', this)">
+          <i class="fa-solid fa-fire"></i> Lugares más visitados
+        </button>
+        <button class="filter-chip" data-filter="todos" onclick="setTuristaFilter('todos', this)">Todos los destinos</button>
+        <button class="filter-chip" data-filter="aventura" onclick="setTuristaFilter('aventura', this)">Actividades Recreativas</button>
+        <button class="filter-chip" data-filter="cultura" onclick="setTuristaFilter('cultura', this)">Cultura e Historia</button>
+        <button class="filter-chip" data-filter="paquetes" onclick="setTuristaFilter('paquetes', this)">Paquetes Promocionales</button>
+      </div>
+
+      <!-- Catálogo Dinámico de Destinos y Paquetes -->
+      <div class="section-header">
+        <h2 id="turista-grid-title">Lugares más visitados del Perú</h2>
+        <span id="turista-count" class="badge-secondary">6 resultados disponibles</span>
+      </div>
+      <div id="turista-cards-grid" class="cards-grid"></div>
+
+      <!-- Sección de Servicios Turísticos -->
+      <div class="services-banner">
+        <h3>Servicios Turísticos Integrados</h3>
+        <div class="services-grid">
+          <div class="service-item">
+            <i class="fa-solid fa-van-shuttle"></i>
+            <h4>Transporte Certificado</h4>
+            <p>Traslados aeropuerto-hotel y rutas interprovinciales seguras.</p>
+          </div>
+          <div class="service-item">
+            <i class="fa-solid fa-person-hiking"></i>
+            <h4>Guías Oficiales</h4>
+            <p>Especialistas bilingües acreditados en historia y ecoturismo.</p>
+          </div>
+          <div class="service-item">
+            <i class="fa-solid fa-hotel"></i>
+            <h4>Alojamiento Seleccionado</h4>
+            <p>Desde eco-lodges en la selva hasta hoteles boutique coloniales.</p>
+          </div>
+          <div class="service-item">
+            <i class="fa-solid fa-utensils"></i>
+            <h4>Rutas Gastronómicas</h4>
+            <p>Experiencias culinarias premiadas en Lima, Arequipa y el Norte.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEGMENTO 2: EMPRESA (ALIADOS Y OPERADORES)
+    ========================================================== -->
+    <section id="view-empresa" class="segment-view">
+      
+      <!-- Encabezado y Buscador de Gestión -->
+      <div class="hero-section compact">
+        <span class="hero-tag">Portal de Operadores y Agencias Aliadas</span>
+        <h1 class="main-title">EXPLORA PERU</h1>
+        <p class="hero-subtitle">Gestiona tu oferta turística, publica nuevas rutas y compara tu posicionamiento.</p>
+
+        <div class="search-bar-container">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="search-empresa" placeholder="Buscar en tus paquetes, rutas o promociones activas..." onkeyup="filterEmpresaOffers()">
+          <button class="btn-accent" onclick="filterEmpresaOffers()">Filtrar Ofertas</button>
+        </div>
+      </div>
+
+      <!-- Módulo: ¿Qué novedades tienes hoy para ofrecer? -->
+      <div class="panel-box highlight-secondary">
+        <div class="panel-header">
+          <div>
+            <h2><i class="fa-solid fa-bullhorn"></i> ¿Qué novedades tienes hoy para ofrecer?</h2>
+            <p>Publica directamente en el catálogo de turistas de EXPLORA PERU.</p>
+          </div>
+          <!-- Botones de Acción Rápida -->
+          <div class="action-buttons-group">
+            <button class="btn-accent" onclick="openOfferModal('Paquete Turístico')">
+              <i class="fa-solid fa-box-open"></i> Agregar Paquetes
+            </button>
+            <button class="btn-accent" onclick="openOfferModal('Nueva Ruta')">
+              <i class="fa-solid fa-route"></i> Agregar Rutas
+            </button>
+            <button class="btn-accent" onclick="openOfferModal('Promoción Especial')">
+              <i class="fa-solid fa-tags"></i> Agregar Promociones
+            </button>
+          </div>
+        </div>
+
+        <!-- Lista de Novedades Publicadas por la Empresa -->
+        <div id="empresa-offers-list" class="offers-grid"></div>
+      </div>
+
+      <!-- Módulo: Comparativo con la Competencia -->
+      <div class="panel-box">
+        <div class="panel-header">
+          <div>
+            <h2><i class="fa-solid fa-chart-line"></i> Comparativo con la Competencia</h2>
+            <p>Benchmarking en tiempo real de tarifas, visibilidad y beneficios frente a otras plataformas.</p>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Indicador Clave</th>
+                <th class="highlight-col">EXPLORA PERU (Tu Alianza)</th>
+                <th>Agencias Tradicionales</th>
+                <th>Portales Internacionales</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Comisión por Reserva</strong></td>
+                <td class="highlight-col"><span class="badge-success">8% Fijo</span></td>
+                <td>18% - 25%</td>
+                <td>15% - 20% + impuestos</td>
+              </tr>
+              <tr>
+                <td><strong>Visibilidad en "Más Visitados"</strong></td>
+                <td class="highlight-col"><i class="fa-solid fa-circle-check text-blue"></i> Incluida sin costo extra</td>
+                <td>Solo pagando pauta</td>
+                <td>Algoritmo de puja</td>
+              </tr>
+              <tr>
+                <td><strong>Publicación de Rutas y Promos</strong></td>
+                <td class="highlight-col"><i class="fa-solid fa-circle-check text-blue"></i> Ilimitada e inmediata</td>
+                <td>Aprobación de 7 días</td>
+                <td>Limitada por plan</td>
+              </tr>
+              <tr>
+                <td><strong>Soporte y Asesoría Comercial</strong></td>
+                <td class="highlight-col"><i class="fa-solid fa-circle-check text-blue"></i> Asesor dedicado 24/7</td>
+                <td>Horario de oficina</td>
+                <td>Solo tickets automatizados</td>
+              </tr>
+              <tr>
+                <td><strong>Pago a Operadores</strong></td>
+                <td class="highlight-col"><strong>48 horas</strong> post-servicio</td>
+                <td>30 días calendario</td>
+                <td>15 días hábiles</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Logo / Tarjeta de Contacto con un Asesor -->
+      <div class="advisor-banner">
+        <div class="advisor-info">
+          <div class="advisor-logo-circle">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+          <div>
+            <h3>¿Necesitas potenciar tus ventas o personalizar tus tarifas?</h3>
+            <p>Conecta directamente con un <strong>Asesor Comercial de EXPLORA PERU</strong> para optimizar tus paquetes.</p>
+          </div>
+        </div>
+        <button class="btn-accent btn-large" onclick="openContactModal('Asesor Comercial B2B')">
+          <i class="fa-solid fa-comments"></i> Contactar con un Asesor
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEGMENTO 3: ENTREVISTADOR (EVALUACIÓN Y AUDITORÍA UX)
+    ========================================================== -->
+    <section id="view-entrevistador" class="segment-view">
+      
+      <!-- Encabezado y Buscador de Preguntas/Comentarios -->
+      <div class="hero-section compact">
+        <span class="hero-tag">Centro de Transparencia, Calidad y Evaluación UX</span>
+        <h1 class="main-title">EXPLORA PERU</h1>
+        <p class="hero-subtitle">Consulta métricas de experiencia, preguntas frecuentes y deja tu calificación oficial.</p>
+
+        <div class="search-bar-container">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="search-entrevistador" placeholder="Buscar en preguntas frecuentes o comentarios..." onkeyup="filterEntrevistadorContent()">
+          <button class="btn-accent" onclick="filterEntrevistadorContent()">Buscar</button>
+        </div>
+      </div>
+
+      <div class="entrevistador-layout">
+        <!-- Columna Izquierda: Preguntas Frecuentes (FAQ) -->
+        <div class="panel-box">
+          <h2><i class="fa-solid fa-circle-question"></i> Preguntas Frecuentes (FAQ)</h2>
+          <p class="panel-desc">Información clave sobre arquitectura, seguridad turística y modelo de negocio.</p>
+          <div id="faq-container" class="faq-list"></div>
+        </div>
+
+        <!-- Columna Derecha: Calificación en Estrellas y Sugerencias -->
+        <div class="panel-box highlight-secondary">
+          <h2><i class="fa-solid fa-star"></i> Calificación en Estrellas</h2>
+          <p class="panel-desc">Evalúa la coherencia visual, usabilidad y propuesta de valor de EXPLORA PERU.</p>
+
+          <form id="rating-form" onsubmit="submitReview(event)">
+            <div class="star-rating-widget" id="star-widget">
+              <i class="fa-solid fa-star active" data-value="1"></i>
+              <i class="fa-solid fa-star active" data-value="2"></i>
+              <i class="fa-solid fa-star active" data-value="3"></i>
+              <i class="fa-solid fa-star active" data-value="4"></i>
+              <i class="fa-solid fa-star active" data-value="5"></i>
+              <span id="rating-text">5.0 - Excelente</span>
+            </div>
+
+            <div class="form-group">
+              <label for="reviewer-name">Nombre del Entrevistador / Evaluador:</label>
+              <input type="text" id="reviewer-name" required placeholder="Ej. Mg. Carlos Mendoza - Evaluador UX">
+            </div>
+
+            <div class="form-group">
+              <label for="reviewer-comment">Comentarios y Sugerencias:</label>
+              <textarea id="reviewer-comment" rows="3" required placeholder="Escribe tu retroalimentación sobre la interfaz, jerarquía o funcionalidades..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-accent full-width">
+              <i class="fa-solid fa-paper-plane"></i> Publicar Calificación y Comentario
+            </button>
+          </form>
+
+          <!-- Muro de Comentarios y Sugerencias -->
+          <div class="reviews-feed-header">
+            <h3>Comentarios y Sugerencias Recientes</h3>
+            <span id="avg-rating-badge" class="badge-secondary">Promedio: 4.9 ★</span>
+          </div>
+          <div id="reviews-list" class="reviews-list"></div>
+        </div>
+      </div>
+
+      <!-- Logo / Banner de Contactarse -->
+      <div class="advisor-banner">
+        <div class="advisor-info">
+          <div class="advisor-logo-circle">
+            <i class="fa-solid fa-envelope-open-text"></i>
+          </div>
+          <div>
+            <h3>¿Deseas agendar una entrevista técnica o solicitar documentación?</h3>
+            <p>Comunícate directamente con el equipo fundador y de desarrollo de <strong>EXPLORA PERU</strong>.</p>
+          </div>
+        </div>
+        <button class="btn-accent btn-large" onclick="openContactModal('Equipo de Desarrollo / Prensa')">
+          <i class="fa-solid fa-address-card"></i> Contactarse Ahora
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER GLOBAL -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <i class="fa-solid fa-mountain-sun"></i> <strong>EXPLORA PERU</strong>
+        <p>Plataforma turística digital multi-segmento. Diseño centrado en el usuario (IHC).</p>
+      </div>
+      <div class="footer-links">
+        <span><i class="fa-solid fa-lock"></i> Conexión Cifrada</span>
+        <span><i class="fa-solid fa-universal-access"></i> Accesibilidad AA</span>
+        <span><i class="fa-solid fa-mobile-screen"></i> 100% Adaptable</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODALES INTERACTIVOS (FEEDBACK INMEDIATO AL USUARIO)
+  ========================================================== -->
+  
+  <!-- Modal 1: Agregar Paquete / Ruta / Promoción (Segmento Empresa) -->
+  <div id="offer-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="offer-modal-title">Agregar Nueva Oferta</h3>
+        <button class="close-modal" onclick="closeModals()">&times;</button>
+      </div>
+      <form onsubmit="saveNewOffer(event)">
+        <input type="hidden" id="offer-type">
+        <div class="form-group">
+          <label>Título del Paquete, Ruta o Promoción:</label>
+          <input type="text" id="offer-title" required placeholder="Ej. Full Day Paracas + Huacachina 2x1">
+        </div>
+        <div class="form-group">
+          <label>Destino / Región:</label>
+          <input type="text" id="offer-region" required placeholder="Ej. Ica, Cusco, Loreto, Áncash">
+        </div>
+        <div class="form-group">
+          <label>Precio Promocional (S/):</label>
+          <input type="number" id="offer-price" required min="10" placeholder="Ej. 180">
+        </div>
+        <div class="form-group">
+          <label>Descripción breve y servicios incluidos:</label>
+          <textarea id="offer-desc" rows="3" required placeholder="Incluye movilidad turística, guía oficial y entradas..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="closeModals()">Cancelar</button>
+          <button type="submit" class="btn-accent">Publicar Ahora</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Contacto con Asesor / Equipo -->
+  <div id="contact-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="contact-modal-title">Contactar con Asesor</h3>
+        <button class="close-modal" onclick="closeModals()">&times;</button>
+      </div>
+      <form onsubmit="submitContact(event)">
+        <div class="form-group">
+          <label>Tu Nombre o Institución:</label>
+          <input type="text" id="contact-name" required placeholder="Ingresa tu nombre completo">
+        </div>
+        <div class="form-group">
+          <label>Correo Electrónico o WhatsApp:</label>
+          <input type="text" id="contact-info" required placeholder="ejemplo@correo.com / +51 999 999 999">
+        </div>
+        <div class="form-group">
+          <label>Mensaje o Consulta:</label>
+          <textarea id="contact-msg" rows="3" required placeholder="¿En qué podemos ayudarte hoy?"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="closeModals()">Cerrar</button>
+          <button type="submit" class="btn-accent">Enviar Solicitud</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notificación Toast -->
+  <div id="toast" class="toast">Acción completada con éxito</div>
+
+  <!-- Enlace al JavaScript externo -->
+  <script src="script.js"></script>
+</body>
+</html>
